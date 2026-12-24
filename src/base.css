@@ -1,0 +1,226 @@
+@font-face {
+  font-family: Roboto;
+  src: url('@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Outfit;
+  src: url('@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  font:
+    clamp(15px, 1.1vw, 18px)/1.32 Roboto,
+    Arial,
+    sans-serif;
+  --teal: #008789;
+  --ink: #0e182b;
+  --lime: #8bc400;
+  --line: #d6e7e2;
+  --mint: #e3f8f2;
+  --header-height: clamp(70px, 5vw, 88px);
+  --shadow: 0 4px 10px rgba(18, 77, 71, 0.055), 0 1px 3px rgba(18, 77, 71, 0.04);
+  color: var(--ink);
+  background: #f5fffc;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+body {
+  min-width: 300px;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse 40% 65% at 98% -10%, #a6ecdd77 0 75%, transparent 75.3%),
+    radial-gradient(ellipse 33% 60% at 83% 5%, #b7f2db50 0 76%, transparent 76.3%),
+    linear-gradient(159deg, #f7fffd 0%, #def9f2 44%, #f7fffe 75%, #ebfcf7 100%);
+  background-attachment: fixed;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: Outfit, Roboto, sans-serif;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+}
+button {
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+svg {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+input[type='radio'],
+input[type='checkbox'] {
+  accent-color: var(--teal);
+}
+textarea {
+  resize: vertical;
+}
+:focus-visible {
+  outline: 3px solid #1077af;
+  outline-offset: 3px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  background: var(--teal);
+  color: white;
+  font-weight: 650;
+  padding: 0.62em 1.2em;
+  border-radius: 11px;
+  border: 1.5px solid var(--teal);
+  transition:
+    background 0.16s,
+    box-shadow 0.16s;
+}
+.btn:hover {
+  background: #006f70;
+  box-shadow: 0 3px 12px #005c571e;
+}
+.btn.outline {
+  background: white;
+  color: #036e6d;
+}
+.btn.outline:hover {
+  background: var(--mint);
+}
+.card {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.rc-toast {
+  position: fixed;
+  z-index: 5000;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 22px;
+  padding: 14px 18px;
+  background: #073f46;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 4px 18px #001e2a3d;
+  border-radius: 12px;
+  max-width: min(92vw, 570px);
+  width: max-content;
+  overflow-wrap: anywhere;
+}
+.rc-missing {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 70vh;
+  gap: 24px;
+}
+.rc-line {
+  display: block;
+  margin: 0.45rem 0 0.6rem;
+  background: var(--lime);
+  height: 5px;
+  width: 3.9rem;
+  border-radius: 20px;
+}
+@media (max-width: 760px) {
+  :root {
+    --header-height: 64px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.rc-modal {
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  border-radius: 20px;
+  max-width: min(92vw, 610px);
+  width: 100%;
+  max-height: 90dvh;
+  box-shadow: 0 15px 60px #012e3655;
+}
+.rc-modal::backdrop {
+  background: #00233177;
+  backdrop-filter: blur(4px);
+}
+.rc-modal > div {
+  padding: clamp(19px, 2vw, 28px);
+}
+.rc-modal header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rc-modal header button {
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--mint);
+  color: var(--teal);
+}
+.rc-modal p,
+.rc-modal li {
+  margin: 0.8em 0;
+  line-height: 1.45;
+}
+.rc-modal small {
+  display: block;
+  color: #4e6267;
+  margin-bottom: 1em;
+}
+.rc-modal footer {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 1em;
+}
